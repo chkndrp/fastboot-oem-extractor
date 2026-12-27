@@ -5,8 +5,14 @@ on:
     paths:
       - "**/*.py"
       - "pyproject.toml"
+      - "requirements.txt"
       - ".github/workflows/pylint.yml"
   pull_request:
+      paths:
+      - "**/*.py"
+      - "pyproject.toml"
+      - "requirements.txt"
+      - ".github/workflows/pylint.yml"
 
 permissions:
   contents: read
@@ -17,7 +23,7 @@ concurrency:
 
 jobs:
   pylint:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - name: Checkout repository
@@ -34,4 +40,4 @@ jobs:
       - name: Run Pylint
         env:
           PYTHONPATH: .
-        run: python -m pylint src extractor.py
+        run: python -m pylint .
